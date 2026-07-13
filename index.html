@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хакерская Территория by Maga</title>
+    <meta name="description" content="Твоё личное пространство для изучения этичного хакинга. Only White Hat.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#0a0a0f;--bg2:#0f0f18;--bg3:#14141f;
+            --green:#00ff88;--green-dim:#00cc6a;--green-glow:rgba(0,255,136,0.15);
+            --red:#ff3366;--cyan:#00d4ff;--yellow:#ffcc00;
+            --text:#c8c8d4;--text-dim:#6a6a7a;
+            --border:#1a1a2e;--border-glow:rgba(0,255,136,0.3);
+            --radius:12px;
+        }
+        html{scroll-behavior:smooth}
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            background:var(--bg);color:var(--text);
+            line-height:1.6;overflow-x:hidden;
+        }
+        ::selection{background:var(--green);color:var(--bg)}
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:4px}
+
+        /* ─── NAV ─── */
+        nav{
+            position:fixed;top:0;left:0;right:0;z-index:1000;
+            background:rgba(10,10,15,0.9);backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--border);
+            padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;
+        }
+        .logo{font-size:1.3rem;font-weight:800;color:var(--green);text-decoration:none;letter-spacing:1px}
+        .logo span{color:var(--text-dim);font-weight:400;font-size:.85rem;margin-left:.5rem}
+        .nav-links{display:flex;gap:1.5rem;align-items:center}
+        .nav-links a{
+            color:var(--text-dim);text-decoration:none;font-size:.9rem;
+            transition:color .2s;position:relative;
+        }
+        .nav-links a:hover{color:var(--green)}
+        .nav-links a::after{
+            content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+            background:var(--green);transition:width .3s;
+        }
+        .nav-links a:hover::after{width:100%}
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+        .hamburger span{width:24px;height:2px;background:var(--green);transition:.3s}
+
+        /* ─── HERO ─── */
+        .hero{
+            min-height:100vh;display:flex;align-items:center;justify-content:center;
+            text-align:center;padding:6rem 2rem 4rem;
+            background:radial-gradient(ellipse at 50% 0%,rgba(0,255,136,0.06) 0%,transparent 60%);
+            position:relative;
+        }
+        .hero-content{max-width:800px}
+        .hero-badge{
+            display:inline-block;padding:.4rem 1rem;border-radius:50px;
+            border:1px solid var(--border-glow);color:var(--green);
+            font-size:.8rem;margin-bottom:1.5rem;letter-spacing:2px;text-transform:uppercase;
+        }
+        .hero h1{
+            font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;
+            line-height:1.1;margin-bottom:1rem;
+        }
+        .hero h1 .highlight{
+            color:var(--green);text-shadow:0 0 40px rgba(0,255,136,0.3);
+        }
+        .hero p{font-size:1.15rem;color:var(--text-dim);margin-bottom:2rem;max-width:600px;margin-inline:auto}
+        .hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .btn{
+            padding:.8rem 2rem;border-radius:var(--radius);font-size:.95rem;
+            font-weight:600;cursor:pointer;border:none;text-decoration:none;
+            transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;
+        }
+        .btn-primary{background:var(--green);color:var(--bg);box-shadow:0 0 30px rgba(0,255,136,0.2)}
+        .btn-primary:hover{box-shadow:0 0 50px rgba(0,255,136,0.4);transform:translateY(-2px)}
+        .btn-outline{background:transparent;color:var(--green);border:1px solid var(--border-glow)}
+        .btn-outline:hover{background:var(--green-glow)}
+
+        /* ─── SECTION COMMON ─── */
+        section{padding:5rem 2rem}
+        .container{max-width:1100px;margin:0 auto}
+        .section-title{
+            font-size:2.2rem;font-weight:800;text-align:center;margin-bottom:.5rem;
+        }
+        .section-title .highlight{color:var(--green)}
+        .section-sub{text-align:center;color:var(--text-dim);margin-bottom:3rem;font-size:1rem}
+        .tag{
+            display:inline-block;padding:.25rem .7rem;border-radius:50px;
+            font-size:.75rem;font-weight:600;
+        }
+        .tag-green{background:rgba(0,255,136,0.1);color:var(--green)}
+        .tag-red{background:rgba(255,51,102,0.1);color:var(--red)}
+        .tag-cyan{background:rgba(0,212,255,0.1);color:var(--cyan)}
+        .tag-yellow{background:rgba(255,204,0,0.1);color:var(--yellow)}
+
+        /* ─── STATS ─── */
+        .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:4rem}
+        .stat-card{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:1.5rem;text-align:center;
+            transition:border-color .3s;
+        }
+        .stat-card:hover{border-color:var(--border-glow)}
+        .stat-card .num{font-size:2rem;font-weight:800;color:var(--green)}
+        .stat-card .label{font-size:.85rem;color:var(--text-dim);margin-top:.3rem}
+
+        /* ─── QUICK START ─── */
+        .quickstart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+        .qs-card{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:1.5rem;transition:all .3s;
+            position:relative;overflow:hidden;
+        }
+        .qs-card:hover{border-color:var(--border-glow);transform:translateY(-3px)}
+        .qs-card::before{
+            content:'';position:absolute;top:0;left:0;right:0;height:3px;
+            background:linear-gradient(90deg,var(--green),var(--cyan));
+            opacity:0;transition:opacity .3s;
+        }
+        .qs-card:hover::before{opacity:1}
+        .qs-num{
+            font-size:2.5rem;font-weight:900;color:var(--green);opacity:.15;
+            position:absolute;top:.5rem;right:1rem;
+        }
+        .qs-card h3{font-size:1.1rem;margin-bottom:.5rem;color:#fff}
+        .qs-card p{font-size:.9rem;color:var(--text-dim);margin-bottom:.75rem}
+        .qs-card code{
+            display:block;background:var(--bg);padding:.6rem;border-radius:6px;
+            font-size:.82rem;color:var(--green);overflow-x:auto;
+        }
+
+        /* ─── ROADMAP ─── */
+        .roadmap{position:relative;padding-left:3rem}
+        .roadmap::before{
+            content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;
+            background:linear-gradient(180deg,var(--green),var(--cyan),var(--green));
+            opacity:.3;
+        }
+        .phase{
+            position:relative;margin-bottom:2rem;
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:1.5rem;
+            transition:all .4s;
+        }
+        .phase:hover{border-color:var(--border-glow)}
+        .phase.completed{border-color:var(--green);background:rgba(0,255,136,0.03)}
+        .phase-dot{
+            position:absolute;left:-2.65rem;top:1.5rem;width:14px;height:14px;
+            border-radius:50%;border:2px solid var(--green);background:var(--bg);
+            transition:all .3s;
+        }
+        .phase.completed .phase-dot{background:var(--green);box-shadow:0 0 15px rgba(0,255,136,0.5)}
+        .phase-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+        .phase-title{font-size:1.15rem;font-weight:700;color:#fff}
+        .phase-body{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+        .phase-details{flex:1;min-width:200px}
+        .phase-details p{font-size:.9rem;color:var(--text-dim);margin-bottom:.5rem}
+        .phase-details ul{list-style:none;padding:0}
+        .phase-details li{font-size:.85rem;color:var(--text-dim);padding:.2rem 0}
+        .phase-details li::before{content:'→ ';color:var(--green)}
+        .phase-btn{
+            padding:.5rem 1.2rem;border-radius:8px;border:1px solid var(--green);
+            background:transparent;color:var(--green);cursor:pointer;font-size:.85rem;
+            font-weight:600;transition:all .3s;white-space:nowrap;
+        }
+        .phase-btn:hover{background:var(--green);color:var(--bg)}
+        .phase-btn.done{background:var(--green);color:var(--bg)}
+
+        /* ─── RESOURCES ─── */
+        .resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+        .res-card{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:1.5rem;transition:all .3s;
+            display:flex;flex-direction:column;
+        }
+        .res-card:hover{border-color:var(--border-glow);transform:translateY(-2px)}
+        .res-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+        .res-card h3{font-size:1.05rem;color:#fff}
+        .res-card p{font-size:.88rem;color:var(--text-dim);margin-bottom:1rem;flex:1}
+        .res-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+        .res-link{
+            color:var(--green);text-decoration:none;font-size:.88rem;font-weight:600;
+            display:inline-flex;align-items:center;gap:.3rem;transition:gap .2s;
+        }
+        .res-link:hover{gap:.6rem}
+
+        /* ─── TIPS ─── */
+        .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+        .tip{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:1.2rem;
+            transition:border-color .3s;
+        }
+        .tip:hover{border-color:var(--border-glow)}
+        .tip h4{color:var(--green);font-size:.95rem;margin-bottom:.3rem}
+        .tip p{font-size:.85rem;color:var(--text-dim)}
+
+        /* ─── CTA ─── */
+        .cta-section{
+            text-align:center;
+            background:radial-gradient(ellipse at 50% 100%,rgba(0,255,136,0.08) 0%,transparent 60%);
+            padding:5rem 2rem;
+        }
+        .cta-section h2{font-size:2.2rem;font-weight:800;margin-bottom:1rem}
+        .cta-section p{color:var(--text-dim);margin-bottom:2rem;max-width:500px;margin-inline:auto}
+
+        /* ─── FOOTER ─── */
+        footer{
+            border-top:1px solid var(--border);padding:2rem;text-align:center;
+            color:var(--text-dim);font-size:.85rem;
+        }
+        footer a{color:var(--green);text-decoration:none}
+
+        /* ─── MODAL ─── */
+        .modal-overlay{
+            display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);
+            z-index:2000;align-items:center;justify-content:center;padding:1rem;
+            backdrop-filter:blur(5px);
+        }
+        .modal-overlay.active{display:flex}
+        .modal{
+            background:var(--bg2);border:1px solid var(--border-glow);
+            border-radius:var(--radius);padding:2.5rem;max-width:440px;width:100%;
+            position:relative;
+        }
+        .modal-close{
+            position:absolute;top:1rem;right:1rem;background:none;border:none;
+            color:var(--text-dim);font-size:1.5rem;cursor:pointer;
+        }
+        .modal h3{font-size:1.4rem;font-weight:700;margin-bottom:.5rem;color:#fff}
+        .modal p{color:var(--text-dim);font-size:.9rem;margin-bottom:1.5rem}
+        .modal input{
+            width:100%;padding:.75rem 1rem;border-radius:8px;border:1px solid var(--border);
+            background:var(--bg);color:var(--text);font-size:.9rem;margin-bottom:1rem;
+            outline:none;transition:border-color .2s;
+        }
+        .modal input:focus{border-color:var(--green)}
+        .modal .btn{width:100%;justify-content:center}
+
+        /* ─── EASTER EGG ─── */
+        .easter-egg{
+            display:none;position:fixed;bottom:1rem;right:1rem;
+            background:var(--bg2);border:1px solid var(--green);
+            border-radius:var(--radius);padding:1.5rem;
+            animation:fadeUp .5s;z-index:1500;max-width:320px;
+        }
+        .easter-egg.show{display:block}
+        .easter-egg h4{color:var(--green);margin-bottom:.5rem}
+        .easter-egg p{font-size:.85rem;color:var(--text-dim)}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+        /* ─── RESPONSIVE ─── */
+        @media(max-width:768px){
+            .nav-links{display:none;position:absolute;top:64px;left:0;right:0;
+                background:rgba(10,10,15,0.98);flex-direction:column;
+                padding:1.5rem;gap:1rem;border-bottom:1px solid var(--border);
+            }
+            .nav-links.open{display:flex}
+            .hamburger{display:flex}
+            .stats{grid-template-columns:repeat(2,1fr)}
+            .roadmap{padding-left:2.5rem}
+        }
+        @media(max-width:480px){
+            .stats{grid-template-columns:1fr}
+            section{padding:3rem 1rem}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="logo">HACKER<span>TERITORY</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <div class="nav-links">
+        <a href="#quickstart">Быстрый старт</a>
+        <a href="#roadmap">Дорожная карта</a>
+        <a href="#resources">Ресурсы</a>
+        <a href="#" onclick="openModal();return false" style="color:var(--green);font-weight:600">Присоединиться</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Only White Hat</div>
+        <h1>Хакерская<br><span class="highlight">Территория</span></h1>
+        <p>Твоё личное пространство для изучения этичного хакинга. Безопасно. Легально. Профессионально.</p>
+        <div class="hero-buttons">
+            <a href="#roadmap" class="btn btn-primary">Начать обучение →</a>
+            <a href="#resources" class="btn btn-outline">Ресурсы</a>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="container">
+    <div class="stats">
+        <div class="stat-card"><div class="num">6</div><div class="label">Фаз обучения</div></div>
+        <div class="stat-card"><div class="num">50+</div><div class="label">Ресурсов</div></div>
+        <div class="stat-card"><div class="num">0₽</div><div class="label">Полностью бесплатно</div></div>
+        <div class="stat-card"><div class="num">100%</div><div class="label">Легально</div></div>
+    </div>
+</div>
+
+<!-- QUICK START -->
+<section id="quickstart">
+    <div class="container">
+        <h2 class="section-title">⚡ Быстрый старт: первые <span class="highlight">48 часов</span></h2>
+        <p class="section-sub">Что сделать прямо сейчас, чтобы начать путь этичного хакера</p>
+        <div class="quickstart-grid">
+            <div class="qs-card">
+                <div class="qs-num">01</div>
+                <h3>Установи Kali Linux</h3>
+                <p>Загрузи Kali Linux и запусти в VirtualBox или как основную ОС.</p>
+                <code>$ sudo apt update && sudo apt upgrade</code>
+            </div>
+            <div class="qs-card">
+                <div class="qs-num">02</div>
+                <h3>Создай аккаунт</h3>
+                <p>Зарегистрируйся на TryHackMe — лучшая платформа для старта.</p>
+                <code>https://tryhackme.com/r/room/burpsuitebasics</code>
+            </div>
+            <div class="qs-card">
+                <div class="qs-num">03</div>
+                <h3>Пройди первый курс</h3>
+                <p>Начни с "Complete Beginner" или "Pre-Security" на TryHackMe.</p>
+                <code>⏱ Время: ~6 часов</code>
+            </div>
+            <div class="qs-card">
+                <div class="qs-num">04</div>
+                <h3>Настрой Burp Suite</h3>
+                <p>Установи Burp Suite Community — главный инструмент веб-хакера.</p>
+                <code>$ sudo apt install burpsuite</code>
+            </div>
+            <div class="qs-card">
+                <div class="qs-num">05</div>
+                <h3>Научи базовый Linux</h3>
+                <p>Освой терминал: ls, cd, cat, grep, chmod, curl, wget, nano.</p>
+                <code>$ man bash</code>
+            </div>
+            <div class="qs-card">
+                <div class="qs-num">06</div>
+                <h3>Присоединяйся</h3>
+                <p>Найди сообщество единомышленников и учись вместе с ними.</p>
+                <code>@nextlevel.maga в TikTok</code>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background:var(--bg2)">
+    <div class="container">
+        <h2 class="section-title">🗺️ Дорожная карта <span class="highlight">2026</span></h2>
+        <p class="section-sub">6 фаз от новичка до профессионала. Прогресс сохраняется в браузере.</p>
+        <div class="roadmap" id="roadmapList">
+
+            <div class="phase" data-phase="1">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-green">Фаза 1</span>
+                    <span class="phase-title">Основы</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>2–3 недели • Базовые знания</p>
+                        <ul>
+                            <li>Linux fundamentals (TryHackMe)</li>
+                            <li>Networking basics — TCP/IP, DNS, HTTP</li>
+                            <li>Базовый Python / Bash</li>
+                            <li>Как работает интернет</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(1)">Отметить</button>
+                </div>
+            </div>
+
+            <div class="phase" data-phase="2">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-cyan">Фаза 2</span>
+                    <span class="phase-title">Веб-хакинг</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>3–4 недели • Web Security</p>
+                        <ul>
+                            <li>OWASP Top 10 — все уязвимости</li>
+                            <li>SQL Injection, XSS, SSRF</li>
+                            <li>Burp Suite в деле</li>
+                            <li>PortSwigger Web Security Academy</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(2)">Отметить</button>
+                </div>
+            </div>
+
+            <div class="phase" data-phase="3">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-yellow">Фаза 3</span>
+                    <span class="phase-title">Сети и сервисы</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>3–4 недели • Networks</p>
+                        <ul>
+                            <li>Nmap — сканирование сетей</li>
+                            <li>Эксплуатация сервисов (Metasploit)</li>
+                            <li>Reverse shells, privilege escalation</li>
+                            <li>Active Directory basics</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(3)">Отметить</button>
+                </div>
+            </div>
+
+            <div class="phase" data-phase="4">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-red">Фаза 4</span>
+                    <span class="phase-title">Bug Bounty</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>4–6 недель • Охота за багами</p>
+                        <ul>
+                            <li>HackerOne, Bugcrowd — регистрация</li>
+                            <li>Recon — сбор информации о цели</li>
+                            <li>Автоматизация (ffuf, nuclei, httpx)</li>
+                            <li>Составление отчётов</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(4)">Отметить</button>
+                </div>
+            </div>
+
+            <div class="phase" data-phase="5">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-cyan">Фаза 5</span>
+                    <span class="phase-title">Продвинутое</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>6–8 недель • Advanced</p>
+                        <ul>
+                            <li>Active Directory attack paths</li>
+                            <li>API testing (REST, GraphQL)</li>
+                            <li>Mobile app security (Android/iOS)</li>
+                            <li>Cloud security (AWS/Azure)</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(5)">Отметить</button>
+                </div>
+            </div>
+
+            <div class="phase" data-phase="6">
+                <div class="phase-dot"></div>
+                <div class="phase-header">
+                    <span class="tag tag-green">Фаза 6</span>
+                    <span class="phase-title">Профессионал</span>
+                </div>
+                <div class="phase-body">
+                    <div class="phase-details">
+                        <p>Постоянно • Карьера</p>
+                        <ul>
+                            <li>CERT/CEH или OSCP сертификат</li>
+                            <li>Специализация: Web / Network / Cloud</li>
+                            <li>Собственный блог / ресурсы</li>
+                            <li>Mentoring — помогай другим</li>
+                        </ul>
+                    </div>
+                    <button class="phase-btn" onclick="togglePhase(6)">Отметить</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+    <div class="container">
+        <h2 class="section-title">📚 Лучшие <span class="highlight">бесплатные ресурсы</span></h2>
+        <p class="section-sub">Проверенные платформы и материалы для обучения</p>
+        <div class="resources-grid">
+            <div class="res-card">
+                <div class="res-header"><h3>TryHackMe</h3><span class="tag tag-green">Рекомендуется</span></div>
+                <p>Интерактивные комнаты с гайдами. Идеально для старта. Русский интерфейс.</p>
+                <div class="res-tags"><span class="tag tag-green">Новички</span><span class="tag tag-cyan">Практика</span></div>
+                <a href="https://tryhackme.com" target="_blank" class="res-link">Перейти →</a>
+            </div>
+            <div class="res-card">
+                <div class="res-header"><h3>Hack The Box</h3><span class="tag tag-cyan">Продвинутое</span></div>
+                <p>Машины и челленджи для проверки навыков. Опыт и сертификаты.</p>
+                <div class="res-tags"><span class="tag tag-yellow">Средний</span><span class="tag tag-red">Хардкор</span></div>
+                <a href="https://hackthebox.com" target="_blank" class="res-link">Перейти →</a>
+            </div>
+            <div class="res-card">
+                <div class="res-header"><h3>PortSwigger Academy</h3><span class="tag tag-green">Бесплатно</span></div>
+                <p>Лучший ресурс по веб-безопасности. Лабы по OWASP Top 10 от создателей Burp Suite.</p>
+                <div class="res-tags"><span class="tag tag-green">Веб</span><span class="tag tag-cyan">Лабы</span></div>
+                <a href="https://portswigger.net/web-security" target="_blank" class="res-link">Перейти →</a>
+            </div>
+            <div class="res-card">
+                <div class="res-header"><h3>PicoCTF</h3><span class="tag tag-green">CTF</span></div>
+                <p>Бесплатная CTF-платформа от Carnegie Mellon. Отличная практика для новичков.</p>
+                <div class="res-tags"><span class="tag tag-green">CTF</span><span class="tag tag-yellow">Обучение</span></div>
+                <a href="https://picoctf.org" target="_blank" class="res-link">Перейти →</a>
+            </div>
+            <div class="res-card">
+                <div class="res-header"><h3>HackTricks</h3><span class="tag tag-yellow">Справочник</span></div>
+                <p>Огромная вики по пентесту. Чеклисты, техники, обходы.</p>
+                <div class="res-tags"><span class="tag tag-red">Продвинутое</span><span class="tag tag-cyan">Wiki</span></div>
+                <a href="https://book.hacktricks.xyz" target="_blank" class="res-link">Перейти →</a>
+            </div>
+            <div class="res-card">
+                <div class="res-header"><h3>OverTheWire: Bandit</h3><span class="tag tag-green">Free</span></div>
+                <p>Игровой формат обучения Linux через уровни. Лучший способ освоить терминал.</p>
+                <div class="res-tags"><span class="tag tag-green">Linux</span><span class="tag tag-yellow">Новички</span></div>
+                <a href="https://overthewire.org/wargames/bandit/" target="_blank" class="res-link">Перейти →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIPS -->
+<section style="background:var(--bg2)">
+    <div class="container">
+        <h2 class="section-title">💡 Советы от <span class="highlight">Maga</span></h2>
+        <p class="section-sub">Практичные рекомендации для быстрого прогресса</p>
+        <div class="tips-grid">
+            <div class="tip"><h4>Практикуйся каждый день</h4><p>Даже 30 минут в день дают результат. Регулярность важнее marathons.</p></div>
+            <div class="tip"><h4>Веди заметки</h4><p>Записывай всё: команды, техники, ошибки. Будущий ты скажет спасибо.</p></div>
+            <div class="tip"><h4>Не бойся гуглить</h4><p>Профи тоже гуглят. Важно уметь искать, а не помнить всё наизусть.</p></div>
+            <div class="tip"><h4>Читай отчёты о багах</h4><p>HackerOne Hacktivity — кладезь реальных кейсов. Учись на чужом опыте.</p></div>
+            <div class="tip"><h4>Специализируйся</h4><p>Попробуй всё, потом выбери одну область и стань в ней лучшим.</p></div>
+            <div class="tip"><h4>Only White Hat</h4><p>Никогда не атакуй без разрешения. Закон — твоя главная граница.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Готов начать путь?</h2>
+        <p>Присоединяйся к сообществу и получи доступ к эксклюзивным материалам.</p>
+        <button class="btn btn-primary" onclick="openModal()">Присоединиться к сообществу →</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Создано с ❤️ для <a href="https://www.tiktok.com/@nextlevel.maga" target="_blank">@nextlevel.maga</a> • Хакерская Территория 2026</p>
+    <p style="margin-top:.5rem">Only White Hat. Обучение и этичный хакинг.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h3>Присоединяйся!</h3>
+        <p>Оставь свой nickname, чтобы мы могли добавить тебя в сообщество.</p>
+        <input type="text" id="nickname" placeholder="Твой никнейм" onkeydown="if(event.key==='Enter')joinCommunity()">
+        <button class="btn btn-primary" onclick="joinCommunity()">Готово</button>
+    </div>
+</div>
+
+<!-- EASTER EGG -->
+<div class="easter-egg" id="egg">
+    <h4>Matrix found you</h4>
+    <p>Ты — один из избранных. Добро пожаловать на Территорию, хакер.</p>
+</div>
+
+<script>
+// ─── ROADMAP PROGRESS ───
+const PHASES_KEY='ht_phases';
+function loadProgress(){
+    try{
+        const d=localStorage.getItem(PHASES_KEY);
+        return d?JSON.parse(d):[];
+    }catch{return[]}
+}
+function saveProgress(arr){localStorage.setItem(PHASES_KEY,JSON.stringify(arr))}
+function togglePhase(n){
+    let p=loadProgress();
+    if(p.includes(n))p=p.filter(x=>x!==n);else p.push(n);
+    saveProgress(p);renderPhases();
+}
+function renderPhases(){
+    const done=loadProgress();
+    document.querySelectorAll('.phase').forEach(el=>{
+        const n=parseInt(el.dataset.phase);
+        const btn=el.querySelector('.phase-btn');
+        if(done.includes(n)){
+            el.classList.add('completed');
+            btn.classList.add('done');
+            btn.textContent='✓ Готово';
+        }else{
+            el.classList.remove('completed');
+            btn.classList.remove('done');
+            btn.textContent='Отметить';
+        }
+    });
+}
+renderPhases();
+
+// ─── MODAL ───
+function openModal(){document.getElementById('modal').classList.add('active')}
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+function joinCommunity(){
+    const v=document.getElementById('nickname').value.trim();
+    if(v){
+        closeModal();
+        alert('Добро пожаловать, '+v+'! 🛡️\n@nextlevel.maga в TikTok — подписывайся!');
+    }
+}
+document.getElementById('modal').addEventListener('click',function(e){
+    if(e.target===this)closeModal();
+});
+
+// ─── EASTER EGG ───
+let buffer='';
+document.addEventListener('keydown',function(e){
+    buffer+=e.key.toLowerCase();
+    if(buffer.length>20)buffer=buffer.slice(-20);
+    if(buffer.includes('hacker')){
+        document.getElementById('egg').classList.add('show');
+        setTimeout(()=>document.getElementById('egg').classList.remove('show'),5000);
+        buffer='';
+    }
+});
+</script>
+</body>
+</html>
